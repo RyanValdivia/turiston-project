@@ -9,7 +9,7 @@
 
 **restora** es una plataforma web que transforma registros simples de residuos en información de costos, recomendaciones operativas y evidencia de valorización para restaurantes turísticos de Arequipa. Incluye un **asistente conversacional con IA** (Gemini / Groq / modo guiado) que permite completar registros en menos de un minuto hablando en lenguaje natural.
 
-Proyecto desarrollado para el reto **TURISTÓN 2026**.
+🥇 **1er lugar en TURISTÓN 2026** (Hackathon de Innovación Turística, Arequipa) — equipo **Sillarcitos**. Proyecto de equipo de 5 personas.
 
 ---
 
@@ -38,7 +38,7 @@ Proyecto desarrollado para el reto **TURISTÓN 2026**.
 
 | Módulo | Descripción |
 |--------|-------------|
-| **Asistente IA** | Chat conversacional con cascada Gemini → Groq → modo guiado determinista. Nunca se rompe. |
+| **Asistente IA** | Chat conversacional con cascada Gemini → Groq → modo guiado determinista, que siempre responde. Incluye registro por voz (transcripción con Groq Whisper, respaldo en Gemini). |
 | **Registro de operaciones** | Formulario multi-ítem: varias ventas + varios desperdicios en un solo registro de turno. |
 | **Dashboard** | Panel con KPIs del día: pérdida económica, kg generados, prevención, tendencia semanal. |
 | **Análisis y recomendaciones** | 6 indicadores del PDF + motor R1–R10 con posibilidad de registrar acciones aplicadas. |
@@ -192,6 +192,10 @@ npm run dev
 
 Abre **http://localhost:8080** en el navegador.
 
+### Con Docker
+
+`infra/prod/compose.yml` define el stack de producción (backend, frontend y Traefik como proxy) y `infra/prod/.env.example` sus variables. Requiere una red de Traefik ya existente y un dominio; no es un `docker compose up` para desarrollo local.
+
 ### Credenciales de demostración
 
 | Campo | Valor |
@@ -309,9 +313,18 @@ Usuario abre /register → Selecciona fecha, turno
 
 ## 📸 Capturas de pantalla
 
-> _Espacio reservado para capturas de la aplicación en funcionamiento._
+Aún no hay capturas en el repositorio. Para ver la aplicación, sigue [Ejecución](#-ejecución) e ingresa con las credenciales de demostración.
 
-<!-- TODO: Agregar capturas del dashboard, asistente, analytics, entregas -->
+---
+
+## 🧪 Pruebas
+
+```bash
+npm test                       # unitarias (Vitest): costos, estadísticas, recomendaciones, CSV, auth
+cd frontend && npx playwright test   # e2e (requiere backend y frontend corriendo)
+```
+
+Las pruebas unitarias cubren la lógica de costos, estadísticas, motor de recomendaciones, exportación CSV, validación de autenticación y transcripción de voz. El workflow de CI ejecuta lint, pruebas y build del backend.
 
 ---
 
@@ -332,7 +345,6 @@ Basado en el cuadrante _How_ del Lienzo 7 (PDF TURISTÓN):
 ## 🔮 Mejoras futuras
 
 - **Streaming del asistente** — respuesta del chat en tiempo real (SSE).
-- **Voz a texto** — registro hablado usando Web Speech API.
 - **OCR de tickets** — escaneo de comprobantes de compra para calcular costos automáticamente.
 - **Alertas por WhatsApp** — notificaciones cuando el desperdicio supera umbrales.
 - **Multi-idioma** — soporte para inglés/quechua además de español.
@@ -340,13 +352,19 @@ Basado en el cuadrante _How_ del Lienzo 7 (PDF TURISTÓN):
 
 ---
 
-## 👥 Créditos
+## 👥 Equipo y mi parte
 
-Proyecto desarrollado para el reto **TURISTÓN 2026** — Arequipa, Perú.
+Proyecto desarrollado para el reto **TURISTÓN 2026** — Arequipa, Perú, por el equipo **Sillarcitos**. Contribuciones según el historial de commits:
 
-| Rol | Nombre |
-|-----|--------|
-| Desarrollo | Equipo restora |
+| Integrante (GitHub) | Aportes visibles en el repositorio |
+|---|---|
+| [Ryan Valdivia](https://github.com/RyanValdivia) | Backend (autenticación, operaciones, indicadores, reportes, predicciones), integración frontend–backend, pruebas e2e con Playwright, acceso demo, diagrama de arquitectura, Dockerfiles y stack de despliegue |
+| Nicole Concha | Asistente de IA, completado de la interfaz y documentación |
+| [jonathanisbavk](https://github.com/jonathanisbavk) | Registro por voz con IA |
+| [Ser-jandro404](https://github.com/Ser-jandro404) | Módulo de predicción (`predictor/`) |
+| Anthony Ajra | Frontend inicial |
+
+**Mi parte (Ryan Valdivia):** el backend y la integración con el frontend, las pruebas e2e y el despliegue con Docker.
 
 ---
 
